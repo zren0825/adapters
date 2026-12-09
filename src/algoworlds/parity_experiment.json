@@ -3,11 +3,11 @@
     "adapter_name": "algoworlds",
     "agent": "algoworlds-llm-agent@1.0",
     "model": "deepseek-ai/deepseek-v4.1-flash-1017",
-    "date": "TBD",
-    "adapted_benchmark_size": 240,
+    "date": "2026-12-07",
+    "adapted_benchmark_size": 216,
     "parity_benchmark_size": 36,
-    "number_of_runs": 0,
-    "notes": "IN PROGRESS - run arrays are filled once all runs on both sides are done. Model: DeepSeek V4.1 Flash via the aiand OpenAI-compatible gateway (https://api.aiand.com/v1), thinking mode, reasoning_effort=high, max_output_tokens=131072 on both sides (upstream's default 16384 cut the model's reasoning off mid-solve, finish_reason=length with no tool call, so almost no world got a submission; single solving turns were measured at up to ~62k output tokens); temperature unset; 128 turns and 1200 s per request on both sides. Subset: 36 worlds = hidden instance 1 of every task family and workload level, tool interface alternating by level (L1/L3 direct, L2/L4 mediated), excluding evidence_joined_routing, whose information tools raise an uncaught ImportError at the pinned commit (benchmark/cores/case_20_evidence_join/api.py:182 imports canonical_source_documents, which checker.py does not define), crashing upstream's algoworlds evaluate; the exclusion was decided on that defect, not on scores. Original side: upstream unmodified at 79ecea5c68842fc4f9716e82b94081f87d278aba (also upstream HEAD), run with this adapter's parity/run_original.sh and parity/model-config.json, scored with upstream score_decision; original_parity_repo is upstream itself because no fork is needed. Harbor side: Harbor 0.25.0, run_algoworlds_parity.yaml.",
+    "number_of_runs": 5,
+    "notes": "Model: DeepSeek V4.1 Flash via the aiand OpenAI-compatible gateway, thinking mode, reasoning_effort=high, temperature unset, 128 turns, 1200 s per request. max_output_tokens=131072 on both sides: upstream's default 16384 truncated the model's reasoning (finish_reason=length, no tool call), so almost no world got a submission. Dataset: 216 of 240 worlds; evidence_joined_routing is excluded because its information tools raise an uncaught ImportError at the pinned commit (reported: https://github.com/xzx34/AlgoWorlds/issues/20). Subset: instance 1 of every family and level, L1/L3 direct, L2/L4 mediated. Runs: after 3 runs per side the ranges did not overlap (one world apart). Diagnosis before adding runs: both sides send byte-identical model requests (checked with a scripted local model server), tool schemas and results match, scoring re-checked with upstream score_decision, and per-world disagreements shuffle across runs. Two more runs per side were then added and all 5 are reported (pooled 65/180 vs 61/180, Fisher p=0.74). Infrastructure errors were rerun, not scored (failed attempts archived): 7 Harbor trials hung on an MCP request because uvicorn closed idle keep-alive connections while the client reused them through Harbor's egress proxy (fixed in runtime-server/server.py; the 13 reruns in runs 4-5 used the fixed runtime, which differs only in that setting), and 8 Harbor trials were lost to the host sleeping. Original side: upstream unmodified at 79ecea5 via parity/run_original.sh. Harbor side: Harbor 0.25.0, run_algoworlds_parity.yaml.",
     "original_parity_repo": "https://github.com/xzx34/AlgoWorlds",
     "adapter_pr": [],
     "dataset_pr": [],
@@ -16,10 +16,22 @@
       {
         "benchmark_name": "AlgoWorlds",
         "metric": "exact_optimality_percent",
-        "original": "TBD",
-        "harbor": "TBD",
-        "original_runs": [],
-        "harbor_runs": []
+        "original": "36.11 ± 0.88",
+        "harbor": "33.89 ± 0.56",
+        "original_runs": [
+          36.11,
+          36.11,
+          38.89,
+          33.33,
+          36.11
+        ],
+        "harbor_runs": [
+          33.33,
+          33.33,
+          33.33,
+          33.33,
+          36.11
+        ]
       }
     ]
   }
