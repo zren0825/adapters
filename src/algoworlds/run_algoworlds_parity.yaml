@@ -1,7 +1,7 @@
 # Parity config. Generate the subset first:
 #   cd src/algoworlds && uv run algoworlds --split parity --output-dir ../../datasets/algoworlds-parity
 # then run one job per parity run, from the repo root:
-#   for i in 1 2 3; do
+#   for i in 1 2 3 4 5; do
 #     PYTHONPATH=src/algoworlds/parity_agent harbor run -c src/algoworlds/run_algoworlds_parity.yaml \
 #       --job-name algoworlds-parity-run$i
 #   done

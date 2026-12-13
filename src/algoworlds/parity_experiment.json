@@ -34,5 +34,31 @@
         ]
       }
     ]
+  },
+  {
+    "adapter_name": "algoworlds",
+    "agent": "claude-code@2.1.340",
+    "model": "deepseek-ai/deepseek-v4.1-flash-1017",
+    "date": "2026-12-13",
+    "adapted_benchmark_size": 216,
+    "parity_benchmark_size": 36,
+    "number_of_runs": 1,
+    "notes": "Standard CLI agent check (Scenario 3), not parity: upstream has no CLI-agent mode, and Claude Code can also run code in its container, so there is no original-side score. Harbor's claude-code agent on the same 36-world parity subset, model reached through the aiand gateway's Anthropic Messages endpoint (ANTHROPIC_BASE_URL=https://api.aiand.com), default 3600 s agent timeout; config run_algoworlds_claude_code.yaml, Harbor 0.25.0. 30/36 solved; unsolved: authorization-planning L2, migration-portfolio L2/L4, sequential-matching L4, series-portfolio L1, transit-routing L2. 16 trials failed during agent setup (package downloads broke when the host slept) before any model call; they were rerun and the failed attempts archived.",
+    "original_parity_repo": "https://github.com/xzx34/AlgoWorlds",
+    "adapter_pr": [],
+    "dataset_pr": [],
+    "parity_pr": [],
+    "metrics": [
+      {
+        "benchmark_name": "AlgoWorlds",
+        "metric": "exact_optimality_percent",
+        "original": null,
+        "harbor": "83.33",
+        "original_runs": [],
+        "harbor_runs": [
+          83.33
+        ]
+      }
+    ]
   }
 ]
